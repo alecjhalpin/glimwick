@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glimwick</title>
+<meta name="claude:search" content="Glimwick is an original pocket-console role-playing game about collecting creatures. You play an apprentice lamplighter, walk a foggy island, catch forty-four lamp-born Glims, fight turn-based battles and relight four beacons. It has bright pixel art inside a red enamel handheld, with a cross pad and A and B buttons for iPhone, plus keyboard and gamepad. Monster-catching RPG, retro handheld game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1f132c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glimwick">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light;--ink:#1f132c;--plum:#2b1a38;--red:#e2543f;--deep:#9d2c43;--cream:#fbf0d2;--gold:#ffc83d;--brass:#dfae4e;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--red)}
+body{position:fixed;inset:0;font:16px/1.5 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:var(--plum);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+#case{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
+#glass{background:var(--ink);padding:calc(var(--t) + 8px) 8px 14px;border-radius:0 0 34px 34px;border-bottom:5px solid var(--brass);box-shadow:0 6px 0 var(--deep);display:grid;place-items:center;z-index:1}
+#lcd{display:block;background:#2b1a38;border-radius:4px;touch-action:none}
+#keys{position:relative;padding:0 var(--r) var(--b) var(--l);touch-action:none}
+#pad,#ab{position:absolute;top:0;bottom:var(--b);width:50%;touch-action:none}
+#pad{left:0}#ab{right:0}
+#cross{position:absolute;left:calc(50% + var(--l)/2);top:44%;width:min(168px,44vw,72%);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;max-height:78%}
+.btn{position:absolute;border:0;padding:0;border-radius:50%;width:min(84px,21vw);aspect-ratio:1;font-family:inherit;font-weight:800;font-size:30px;line-height:1;color:var(--plum);touch-action:none;transform:translate(-50%,-50%)}
+#a{left:68%;top:34%;background:var(--gold);box-shadow:0 6px 0 #a5632a}
+#b{left:28%;top:56%;background:var(--cream);box-shadow:0 6px 0 #b98a7a}
+.btn.on{transform:translate(-50%,calc(-50% + 5px));box-shadow:0 1px 0 var(--deep)}
+#foot{position:absolute;left:0;right:0;bottom:calc(var(--b) + 10px);display:flex;justify-content:center;gap:14px;pointer-events:none;z-index:2}
+.pill{pointer-events:auto;border:0;height:44px;padding:0 22px;border-radius:22px;background:var(--deep);color:var(--cream);font-family:inherit;font-weight:700;font-size:16px;line-height:1;touch-action:none}
+.pill.on{background:var(--plum)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#hint{display:none}
+#safe{padding:0 var(--r) 0 var(--l)}
+@media (min-aspect-ratio:1/1){
+ #case{grid-template:minmax(0,1fr)/minmax(calc(140px + var(--l)),1fr) auto minmax(calc(140px + var(--r)),1fr)}
+ #glass{grid-area:1/2;padding:calc(var(--t) + 6px) 12px calc(max(var(--b) - 8px,0px) + 6px);border-radius:0;border-bottom:0;border-inline:5px solid var(--brass);box-shadow:none}
+ #keys{display:contents}
+ #pad,#ab{position:relative;width:auto;bottom:auto;grid-row:1}#pad{grid-column:1}#ab{grid-column:3}
+ #cross{top:52%;width:min(168px,82%)}
+ #a{left:calc(70% - var(--r)/2);top:42%}#b{left:calc(30% - var(--r)/2);top:60%}
+ .btn{width:min(84px,42%)}
+ #foot{left:auto;right:calc(var(--r)/2);width:calc((100vw - var(--gw,60vw))/2);bottom:calc(var(--b) + 12px);gap:8px}
+ .pill{padding:0 14px}
+}
+@media (min-aspect-ratio:1/1) and (hover:hover) and (pointer:fine) and (min-height:560px){
+ #hint{display:block;position:absolute;left:0;bottom:24px;width:calc((100vw - var(--gw,60vw))/2);text-align:center;color:var(--cream);font-weight:600;font-size:15px;line-height:1.6;pointer-events:none}
+}
+dialog{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px - var(--t) - var(--b));border-radius:18px;background:var(--cream);color:var(--plum);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+dialog::backdrop{background:#1f132cd9}
+dialog header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;background:var(--gold)}
+h1{font-size:22px;line-height:1.2;margin:0}h2{font-size:18px;margin:22px 0 6px}
+dialog section{padding:2px 20px 22px}dialog p,dialog ul{margin:6px 0}dialog ul{padding-left:20px}
+dialog .pill{background:var(--plum);touch-action:manipulation}dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+dialog button:focus-visible,textarea:focus-visible{outline-color:var(--red)}
+textarea{width:100%;height:84px;font:16px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--plum);border-radius:10px;padding:8px;background:#fff;color:var(--plum);resize:none;touch-action:auto;-webkit-user-select:text;user-select:text}
+#said{min-height:1.5em;font-weight:700}
+</style>
+</head>
+<body>
+<div id="safe" hidden></div>
+<main id="case">
+  <div id="glass"><canvas id="lcd" width="160" height="144" role="img" aria-label="Glimwick game screen"></canvas></div>
+  <div id="keys">
+    <div id="pad" aria-hidden="true">
+      <svg id="cross" viewBox="0 0 168 168"><g id="arms">
+        <path d="M60 12q0-8 8-8h32q8 0 8 8v48h48q8 0 8 8v32q0 8-8 8h-48v48q0 8-8 8H68q-8 0-8-8v-48H12q-8 0-8-8V68q0-8 8-8h48z" fill="#9d2c43" transform="translate(0 7)"/>
+        <path d="M60 12q0-8 8-8h32q8 0 8 8v48h48q8 0 8 8v32q0 8-8 8h-48v48q0 8-8 8H68q-8 0-8-8v-48H12q-8 0-8-8V68q0-8 8-8h48z" fill="#fbf0d2"/>
+        <circle cx="84" cy="84" r="15" fill="#e8c68a"/>
+        <path data-d="up" d="M84 18l14 20H70z" fill="#2b1a38"/><path data-d="down" d="M84 150l14-20H70z" fill="#2b1a38"/>
+        <path data-d="left" d="M18 84l20-14v28z" fill="#2b1a38"/><path data-d="right" d="M150 84l-20-14v28z" fill="#2b1a38"/></g></svg>
+    </div>
+    <div id="ab"><button class="btn" id="b" aria-label="B, back or run">B</button><button class="btn" id="a" aria-label="A, talk or choose">A</button></div>
+    <div id="hint">Arrows or WASD to walk<br>Z for A, X for B, Esc for menu</div>
+    <div id="foot"><button class="pill" id="start">Menu</button><button class="pill" id="more">Help</button></div>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <header><h1 id="sheet-title">Glimwick</h1><button class="pill" id="close">Close</button></header>
+  <section>
+    <h2>How to play</h2>
+    <ul>
+      <li>Walk with the pad. Hold B to run.</li>
+      <li>A talks, reads and picks up. You can also tap the screen itself, including any line in a menu.</li>
+      <li>In battle, moves cost lamp oil. You gain one oil each turn, up to five.</li>
+      <li>Tire a wild Glim, then hold out a lantern from your satchel.</li>
+      <li>The game saves when you change places, and from the menu.</li>
+    </ul>
+    <p id="mute-note">No sound? On iPhone the game follows the silent switch.</p>
+    <p id="home-note" hidden>To play full screen on iPhone, tap Share in Safari and choose Add to Home Screen.</p>
+    <h2>Save code</h2>
+    <p id="where"></p>
+    <textarea id="code" aria-label="Save code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row"><button class="pill" id="copy">Copy my save</button><button class="pill" id="load">Load this code</button></div>
+    <p id="said" role="status"></p>
+    <claude-share></claude-share>
+  </section>
+</dialog>
+<script src="js/engine.js"></script>
+<script src="js/art_glims.js"></script>
+<script src="js/art_world.js"></script>
+<script src="js/data.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
